@@ -40,7 +40,7 @@ function ProgressBar({ limit }) {
           const completedTopic = completedDocs.find(
             (item) => item.topicName === topic.topic_name
           );
-
+          
           const completed = completedTopic ? completedTopic.count : 0;
           const total = topic.count || 0;
 
