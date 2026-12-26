@@ -41,6 +41,8 @@ const login = async (req, res) => {
 
         res.cookie('token', token, {
             httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
@@ -62,7 +64,9 @@ const login = async (req, res) => {
 
 const logout = async (req, res) => {
     res.clearCookie("token", {
-        httpOnly: true
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     });
 
     return res.status(200).json({
@@ -150,6 +154,8 @@ const register = async (req, res) => {
 
         res.cookie('token', token, {
             httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
@@ -197,7 +203,11 @@ const islogged = async (req, res) => {
             error.name === "TokenExpiredError" ||
             error.name === "JsonWebTokenError"
         ) {
-            res.clearCookie("token");
+            res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    });
 
             return res.status(401).json({
                 success: false,
@@ -220,7 +230,11 @@ const islogged = async (req, res) => {
         );
 
         if (!username) {
-            res.clearCookie("token");
+            res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    });
 
             return res.status(401).json({
                 success: false,
