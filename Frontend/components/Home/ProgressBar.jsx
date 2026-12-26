@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../src/api.js";
 import { useState, useEffect } from "react";
 
 import {
@@ -22,8 +22,8 @@ function ProgressBar({ limit }) {
 
       try {
         const [completedResponse, totalResponse] = await Promise.all([
-          axios.get("/api/completedinfo"),
-          axios.get("/api/getcount")
+          api.get("/api/completedinfo"),
+          api.get("/api/getcount")
         ]);
 
         const completedData = completedResponse.data;

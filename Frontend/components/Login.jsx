@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../src/api.js";
 import React, { useState ,useEffect} from "react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
@@ -18,7 +18,7 @@ export default function Login() {
     e.preventDefault();
     try {
         if (state === "signup") {
-            const { data } = await axios.post("/api/register", {
+            const { data } = await api.post("/api/register", {
                 username,
                 email,
                 password,
@@ -32,7 +32,7 @@ export default function Login() {
             }
         }
         else {
-            const { data } = await axios.post("/api/login", {
+            const { data } = await api.post("/api/login", {
                 email,
                 password
             });

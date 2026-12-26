@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../src/api.js";
 
 export default function Questions() {
   const [questions, setquestions] = useState([]);
@@ -14,7 +14,7 @@ export default function Questions() {
   const [topic,setTopic] = useState("");
   const getInfo = async () => {
     try {
-      const { data}  = await axios.get('/api/getInfo',{
+      const { data}  = await api.get('/api/getInfo',{
         params:{id}
       });
       if (data.success) {
@@ -32,7 +32,7 @@ export default function Questions() {
   }
   const getquestions = async () => {
     try {
-      const { data } = await axios.get(`/api/getquestions/${id}`);
+      const { data } = await api.get(`/api/getquestions/${id}`);
       if (data.success) {
         setquestions(data.questions);
         
@@ -75,7 +75,7 @@ export default function Questions() {
     setcompleted(newcompleted);
 
     try {
-        const { data } = await axios.put('/api/postcheck', {
+        const { data } = await api.put('/api/postcheck', {
             completed: newValue,
             problemId: question._id,
             topicId: id,

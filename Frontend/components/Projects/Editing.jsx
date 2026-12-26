@@ -1,5 +1,5 @@
 import React from 'react'
-import axios from 'axios';
+import api from "../../src/api.js";
 
 export default function Editing({ id,onClose, refresh }) {
     const [title, settitle] = React.useState("");
@@ -14,7 +14,7 @@ export default function Editing({ id,onClose, refresh }) {
         (async () => {
             try {
                 setloading(true);
-                const { data } = await axios.get(`/api/projects/${id}`);
+                const { data } = await api.get(`/api/projects/${id}`);
                 if (!mounted) return;
                 if (data.success) {
                     settitle(data.projects.title || "");
@@ -37,7 +37,7 @@ export default function Editing({ id,onClose, refresh }) {
     const handlesubmit = async (e) => {
         e.preventDefault();
         try {
-            const { data } = await axios.put(`/api/addprojects`, {
+            const { data } = await api.put(`/api/addprojects`, {
                 id,
                 title,
                 description,

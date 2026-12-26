@@ -8,7 +8,6 @@ import {
 } from "react-router-dom";
 
 import { newContext } from "../context/context.js";
-import axios from "axios";
 
 export default function Header() {
 

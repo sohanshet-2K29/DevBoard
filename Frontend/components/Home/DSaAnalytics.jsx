@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../src/api.js";
 import ProgressBar from "./ProgressBar";
 
 function DSaAnalytics() {
@@ -14,8 +14,8 @@ function DSaAnalytics() {
         setError("");
 
         const [completedResponse, totalResponse] = await Promise.all([
-          axios.get("/api/completedinfo"),
-          axios.get("/api/getcount")
+          api.get("/api/completedinfo"),
+          api.get("/api/getcount")
         ]);
 
         const completedData = completedResponse.data;

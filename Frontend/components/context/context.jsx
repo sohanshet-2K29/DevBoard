@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../src/api.js";
 import { newContext } from "./context.js";
 
 export function UserContextProvider({ children }) {
@@ -23,7 +23,7 @@ export function UserContextProvider({ children }) {
     setAuthStatus("logout-pending");
 
     try {
-        const { data } = await axios.post("/api/logout", {});
+        const { data } = await api.post("/api/logout", {});
 
         if (data.success) {
             setusername("");
@@ -45,7 +45,7 @@ export function UserContextProvider({ children }) {
     const getData = async () => {
         setAuthStatus("checking");
         try {
-            const { data } = await axios.get("/api/checklog");
+            const { data } = await api.get("/api/checklog");
 
             if (data.success) {
                 setAuthStatus("authenticated");
@@ -87,7 +87,7 @@ export function UserContextProvider({ children }) {
     const checkProfile = async () => {
 
         try {
-            const { data } = await axios.get("/api/checkprofile");
+            const { data } = await api.get("/api/checkprofile");
 
             if (data.success) {
                 setIscomplete(data.isComplete);

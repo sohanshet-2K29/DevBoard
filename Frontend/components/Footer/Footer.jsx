@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../src/api.js";
 import React ,{useState,useEffect} from "react"; 
 export default function Footer(){
     const [leetcode, setleetcode] = useState("/leetcode");
@@ -7,7 +7,7 @@ export default function Footer(){
 
     const getD = async () => {
         try {
-            const {data} = await axios.get('/api/getuser');
+            const {data} = await api.get('/api/getuser');
         if(data.success){
             setleetcode(data.leetcode);
             setlinkedin(data.linkedin);

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import axios from 'axios';
+import api from "../../src/api.js";
 
 export function Calender({ startdate, enddate }) {
     const [activity, setActivity] = useState([]);
@@ -8,7 +8,7 @@ export function Calender({ startdate, enddate }) {
     const [hovered, setHovered] = useState(null);
     const getActivitydata = async () => {
         try {
-            const { data } = await axios.get("/api/actdata");
+            const { data } = await api.get("/api/actdata");
 
             if (data.success) {
                 setActivity(data.data);

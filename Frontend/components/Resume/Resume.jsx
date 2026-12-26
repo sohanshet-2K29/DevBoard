@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../../src/api.js";
 import { jsPDF } from "jspdf";
 
 export default function Resume() {
@@ -9,7 +9,7 @@ export default function Resume() {
 
     const fetchResume = async () => {
         try {
-            const response = await axios.get("/api/getresume");
+            const response = await api.get("/api/getresume");
 
             if (response.data.success) {
                 setResume(response.data.resume);
@@ -158,7 +158,7 @@ export default function Resume() {
 
     const deleteFromResume = async (id) => {
         try {
-            const response = await axios.delete(`/api/deleteresume/${id}`);
+            const response = await api.delete(`/api/deleteresume/${id}`);
 
             if (response.data.success) {
                 setResume(prev =>

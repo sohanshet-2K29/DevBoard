@@ -1,5 +1,5 @@
 import { useContext, useState, useEffect } from "react";
-import axios from "axios";
+import api from "../../src/api.js";
 import { newContext } from "../context/context";
 import { Calender } from "./calender";
 import ProgressBar from "./ProgressBar";
@@ -14,7 +14,7 @@ export default function Home() {
 
   const getquestions = async () => {
     try {
-      const { data } = await axios.get("/api/completedinfo");
+      const { data } = await api.get("/api/completedinfo");
 
       if (data.success) {
         setTotalQuestions(
@@ -28,7 +28,7 @@ export default function Home() {
 
   const getProjects = async () => {
     try {
-      const { data } = await axios.get("/api/projects");
+      const { data } = await api.get("/api/projects");
 
       if (data.success) {
         setTotalProjects(data.totalprojects);

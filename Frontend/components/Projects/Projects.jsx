@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../src/api.js";
 import { useState, useEffect } from "react";
 import Form from "./form.jsx";
 import Editing from "./Editing.jsx";
@@ -14,7 +14,7 @@ export default function Projects() {
     const [deletingId, setDeletingId] = useState(null);
     const getData = async () => {
         try {
-            const { data } = await axios.get("/api/projects");
+            const { data } = await api.get("/api/projects");
             if (data.success) {
                 setProjects(data.projects);
 
@@ -35,7 +35,7 @@ export default function Projects() {
         if (deletingId) return;
         setDeletingId(id);
         try {
-            const { data } = await axios.delete(`/api/projects/${id}`);
+            const { data } = await api.delete(`/api/projects/${id}`);
 
             if (data.success) {
                 await getData();
@@ -66,7 +66,7 @@ export default function Projects() {
         setIsAddingResume(prev => ({ ...prev, [id]: true }));
 
         try {
-            const { data } = await axios.post("/api/addresume", { id });
+            const { data } = await api.post("/api/addresume", { id });
 
             if (data.success) {
                 const newProject = { id, title, description, tech_stack, github, livedemo };

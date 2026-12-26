@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../src/api.js";
 import React, { useState,useRef } from "react"
 export default function Form({onClose,refresh}) {
 const [title,settitle] = useState("");
@@ -15,7 +15,7 @@ const handlesubmit  = async (e) => {
     setIsSubmitting(true);
     try {
         e.preventDefault();
-         const {data} = await axios.put(`/api/addprojects`,{
+         const {data} = await api.put(`/api/addprojects`,{
         title,
         description,
         livedemo,

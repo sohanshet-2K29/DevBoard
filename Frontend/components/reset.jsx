@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import api from "../src/api.js";
 import { useNavigate } from "react-router-dom";
 
 export default function Reset() {
@@ -13,7 +13,7 @@ export default function Reset() {
     e.preventDefault();
 
     try {
-      const { data } = await axios.post("/api/sendotp", {
+      const { data } = await api.post("/api/sendotp", {
         email,
       });
 
@@ -37,7 +37,7 @@ export default function Reset() {
     }
 
     try {
-      const { data } = await axios.post("/api/verifyotp", {
+      const { data } = await api.post("/api/verifyotp", {
         email,
         otp,
       });
@@ -63,7 +63,7 @@ export default function Reset() {
     }
 
     try {
-      const { data } = await axios.post("/api/resetpass", {
+      const { data } = await api.post("/api/resetpass", {
         email,
         newpassword,
       });

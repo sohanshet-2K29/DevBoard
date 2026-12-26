@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useContext } from "react";
-import axios from "axios";
+import api from "../../src/api.js";
 import { useNavigate } from "react-router-dom";
 import { newContext } from "../context/context.js";
 
@@ -24,7 +24,7 @@ function CompleteProfile() {
 
         const fetchProfile = async () => {
             try {
-                const { data } = await axios.get(
+                const { data } = await api.get(
                     "/api/checkprofile",
                     { withCredentials: true }
                 );
@@ -58,7 +58,7 @@ function CompleteProfile() {
 
         try {
 
-            const { data } = await axios.put(
+            const { data } = await api.put(
                 "/api/updateprofile",
                 {
                     github,

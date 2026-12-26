@@ -1,6 +1,6 @@
 import React ,{useState , useEffect} from "react";
 import {useNavigate} from "react-router-dom";
-import axios from "axios";
+import api from "../../src/api.js";
 export default function Dsa() {
   
 const [title, settitle] = useState([]);
@@ -9,7 +9,7 @@ const [count, setCount] = useState([{}]);
 const navigate = useNavigate();
 const getData = async () => {
   try {
-    const {data} = await axios.get('/api/completedinfo');
+    const {data} = await api.get('/api/completedinfo');
     if(data.success){
     setProgress(data.docs);
     }
@@ -23,7 +23,7 @@ const getData = async () => {
 }
 const getDsa = async () => {
 try {
-    const {data} = await axios.get('/api/gettitle');
+    const {data} = await api.get('/api/gettitle');
 
     if(data.success){
        settitle(data.title); 
@@ -41,7 +41,7 @@ catch (error) {
 }
 const getcount = async () => {
   try {
-      const {data} = await axios.get('/api/getcount');
+      const {data} = await api.get('/api/getcount');
       if(data.success){
           setCount(data.totalCount);
       }
